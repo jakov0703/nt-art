@@ -1,6 +1,5 @@
 ---
 import Osnovni from '../../../layouts/Osnovni.astro';
-import Mrvice from '../../../components/Mrvice.astro';
 import Upit from '../../../components/Upit.astro';
 import { site } from '../../../site.config.mjs';
 import { jsonLdMrvice } from '../../../core/rad.mjs';
@@ -18,8 +17,6 @@ const mrvice = [
   prijevodi={{ hr: '/kontakt/', en: '/en/contact/' }}
   jsonLd={[jsonLdMrvice(mrvice)]}
 >
-  <Mrvice stavke={mrvice} jezik="en" />
-
   <div class="omot omot--usko">
     <p class="nadnaslov">Get in touch</p>
     <h1>Contact</h1>

@@ -16,7 +16,6 @@ import { getImage } from 'astro:assets';
 
 import Slika from './Slika.astro';
 import Oznaka from './Oznaka.astro';
-import Mrvice from './Mrvice.astro';
 import Upit from './Upit.astro';
 import KarticaRada from './KarticaRada.astro';
 
@@ -24,7 +23,7 @@ import { apsolutno } from '../site.config.mjs';
 import { temaPoSlugu } from '../core/taxonomije.mjs';
 import {
   sortiraj, jeObjavljen, jeDostupan, glavnaSlika, ostaleSlike, naslovRada,
-  specRedak, altTekst, cijenaTekst, dimenzijeTekst, putanjaRada, mrviceRada,
+  specRedak, altTekst, cijenaTekst, dimenzijeTekst, putanjaRada,
 } from '../core/rad.mjs';
 
 interface Props { rad: any; jezik?: 'hr' | 'en'; }
@@ -67,9 +66,6 @@ const naslov = naslovRada(rad, jezik);
 const cijena = cijenaTekst(rad, jezik);
 const prodano = d.status === 'prodano';
 
-// Ista funkcija koju stranica koristi za JSON-LD mrvice — ne mogu se razići.
-const mrvice = mrviceRada(rad, jezik);
-
 const slicni = (d.povezani_radovi?.length
   ? svi.filter((r) => d.povezani_radovi.includes(r.data.id))
   : svi
@@ -92,8 +88,6 @@ const slicniZaPrikaz = jezik === 'en'
   ? slicni.filter((r) => r.data.naslov_en && r.data.slug_en)
   : slicni;
 ---
-
-<Mrvice stavke={mrvice} jezik={jezik} />
 
 <article class="omot rad">
   <div class="rad__slika">
