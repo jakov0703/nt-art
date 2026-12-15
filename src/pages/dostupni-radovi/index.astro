@@ -1,6 +1,6 @@
 ---
 /**
- * Dostupni radovi.
+ * U ateljeu.
  *
  * NIJE zasebna kolekcija — filtriran pogled na istu. Kad se rad proda,
  * mijenja se jedno polje i on ispada odavde, a njegov URL ostaje živ.
@@ -23,14 +23,14 @@ const dostupni = sortiraj((await getCollection('radovi')).filter(jeObjavljen).fi
 
 const mrvice = [
   { naziv: 'Početna', putanja: '/' },
-  { naziv: 'Dostupni radovi', putanja: '/dostupni-radovi/' },
+  { naziv: 'U ateljeu', putanja: '/dostupni-radovi/' },
 ];
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Dostupni radovi',
+    name: 'U ateljeu',
     url: apsolutno('/dostupni-radovi/'),
     mainEntity: {
       '@type': 'ItemList',
@@ -48,8 +48,8 @@ const jsonLd = [
 ---
 
 <Osnovni
-  naslov="Dostupni radovi — sakralne slike na prodaju"
-  opis="Trenutno dostupni originali sa sakralnim motivima. Uz svaki rad tehnika, dimenzije i cijena. Svaka slika je unikat, ručno slikana."
+  naslov="U ateljeu — originalni radovi"
+  opis="Originalni, ručno slikani i potpisani radovi u ateljeu. Uz svaki rad osnovna obilježja, tehnika i dimenzije. Za više informacija javi se izravno."
   jezik="hr"
   prijevodi={{ hr: '/dostupni-radovi/', en: '/en/available/' }}
   jsonLd={jsonLd}
@@ -57,14 +57,13 @@ const jsonLd = [
   <Mrvice stavke={mrvice} />
 
   <div class="omot">
-    <p class="nadnaslov">Na prodaju</p>
-    <h1>Dostupni radovi</h1>
+    <p class="nadnaslov">Originalni radovi</p>
+    <h1>U ateljeu</h1>
     <p class="uvod">
-      Svaki rad ovdje je original — jedan jedini komad, ručno slikan, potpisan.
-      Nema reprodukcija ni printova u ovom popisu. Uz svaki rad stoji tehnika,
-      točne dimenzije i cijena; ako je cijena „na upit", javite se i dogovorit
-      ćemo se izravno. Rad se šalje dobro zapakiran, a prije slanja dobivate
-      fotografiju zapakiranog paketa.
+      Svaki rad ovdje je original — jedan jedini komad, ručno slikan i potpisan.
+      U ovom pregledu nema reprodukcija ni printova. Uz svaki rad navedena su
+      osnovna obilježja, tehnika i dimenzije. Ako te neki rad posebno privuče ili
+      želiš više informacija, slobodno se javi izravno putem <a href="/kontakt/">kontakta</a>.
     </p>
     <hr class="crta-zlatna" />
 

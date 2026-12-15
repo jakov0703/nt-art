@@ -21,14 +21,14 @@ const naStranici = svi.slice(0, PO_STRANICI);
 
 const mrvice = [
   { naziv: 'Početna', putanja: '/' },
-  { naziv: 'Svi radovi', putanja: '/radovi/' },
+  { naziv: 'Galerija', putanja: '/radovi/' },
 ];
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Svi radovi',
+    name: 'Galerija',
     url: apsolutno('/radovi/'),
     mainEntity: {
       '@type': 'ItemList',
@@ -46,7 +46,7 @@ const jsonLd = [
 ---
 
 <Osnovni
-  naslov="Svi radovi — arhiva slika | Sakralno slikarstvo"
+  naslov="Galerija — arhiva slika | Sakralno slikarstvo"
   opis="Cjelovita arhiva radova: sakralne slike, ikone i raniji radovi. Pregled po godini i temi, uključujući prodane radove iz privatnih zbirki."
   jezik="hr"
   prijevodi={{ hr: '/radovi/', en: '/en/works/' }}
@@ -56,12 +56,13 @@ const jsonLd = [
 
   <div class="omot">
     <p class="nadnaslov">Arhiva</p>
-    <h1>Svi radovi</h1>
+    <h1>Galerija</h1>
     <p class="uvod">
-      Ovdje su svi radovi — i oni koji su još dostupni i oni koji su već otišli u
-      privatne zbirke. Prodani radovi namjerno ostaju na stranici: oni pokazuju
-      što je nastalo i kako se rad mijenjao kroz godine. Ako tražite samo ono što
-      se trenutno može kupiti, pogledajte <a href="/dostupni-radovi/">dostupne radove</a>.
+      Ovdje su okupljeni svi moji radovi nastali kroz vrijeme — i oni koji su
+      trenutačno u ateljeu i oni koji su već pronašli svoje mjesto u zbirkama.
+      Uz sakralne motive, u galeriji su predstavljeni i radovi posvećeni drugim,
+      različitim temama i motivima koji su obilježili moj rad. Svi ostaju na
+      jednome mjestu jer zajedno pokazuju kako se moj slikarski put razvijao.
     </p>
     <hr class="crta-zlatna" />
 

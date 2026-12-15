@@ -39,12 +39,7 @@ const T = {
       {site.grad && <p>{site.grad}{site.regija ? `, ${site.regija}` : ''}</p>}
     </div>
 
-    <div>
-      <p class="nadnaslov">{T.pravno}</p>
-      <p><a href="/kupnja-i-dostava/">{T.kupnja}</a></p>
-      <p><a href="/cesta-pitanja/">{T.pitanja}</a></p>
-      <p><a href="/privatnost/">{T.privatnost}</a></p>
-    </div>
+
 
     <div>
       <hr class="crta-zlatna" />
@@ -61,7 +56,7 @@ const T = {
     grid-template-columns: 1fr;
   }
   @media (min-width: 48rem) {
-    .podnozje__mreza { grid-template-columns: repeat(3, 1fr); }
+    .podnozje__mreza { grid-template-columns: 1fr 1fr; }
   }
   .podnozje p { margin: 0 0 0.35em; }
   /* Vidljivo dok je nepopunjeno — placeholder koji se ne primijeti ode u produkciju. */

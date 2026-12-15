@@ -29,7 +29,7 @@ const naStranici = svi.slice((broj - 1) * PO_STRANICI, broj * PO_STRANICI);
 
 const mrvice = [
   { naziv: 'Početna', putanja: '/' },
-  { naziv: 'Svi radovi', putanja: '/radovi/' },
+  { naziv: 'Galerija', putanja: '/radovi/' },
   { naziv: `Stranica ${broj}`, putanja: `/radovi/stranica/${broj}/` },
 ];
 
@@ -40,7 +40,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `Svi radovi — stranica ${broj}`,
+    name: `Galerija — stranica ${broj}`,
     url: apsolutno(`/radovi/stranica/${broj}/`),
     mainEntity: {
       '@type': 'ItemList',
@@ -59,7 +59,7 @@ const jsonLd = [
 ---
 
 <Osnovni
-  naslov={`Svi radovi — stranica ${broj} | Sakralno slikarstvo`}
+  naslov={`Galerija — stranica ${broj} | Sakralno slikarstvo`}
   opis={`Nastavak arhive radova. Stranica ${broj} od ${ukupno} pregleda svih slika i ikona.`}
   jezik="hr"
   jsonLd={jsonLd}
@@ -67,7 +67,7 @@ const jsonLd = [
   <Mrvice stavke={mrvice} />
 
   <div class="omot">
-    <h1>Svi radovi — stranica {broj}</h1>
+    <h1>Galerija — stranica {broj}</h1>
     <hr class="crta-zlatna" />
 
     <ul class="mreza">

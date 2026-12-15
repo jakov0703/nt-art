@@ -1,142 +1,76 @@
 ---
 import { site, jezici } from '../site.config.mjs';
 import { liturgijskoVrijeme } from '../core/liturgija.mjs';
-
 interface Props {
   jezik?: 'hr' | 'en';
   prijevodi?: Partial<Record<'hr' | 'en', string>>;
 }
 const { jezik = 'hr', prijevodi } = Astro.props;
-
-// Liturgijska boja zaglavlja. Naziv vremena je UVIJEK ispisan riječima:
-// ljubičasta i plava su pod deuteranopijom ista boja, pa sama boja nikome
-// tko ih ne razlikuje ne govori ništa.
-// Vrijednost se računa pri buildu — osvježi se sljedećim objavljivanjem rada.
 const vrijeme = site.liturgijske_boje ? liturgijskoVrijeme() : null;
 const nazivVremena = vrijeme && (jezik === 'hr' ? vrijeme.naziv : vrijeme.naziv_en);
-
-const IZBORNIK = {
-  hr: [
-    { putanja: '/dostupni-radovi/', naziv: 'Dostupni radovi' },
-    { putanja: '/radovi/', naziv: 'Svi radovi' },
-    { putanja: '/narudzbe/', naziv: 'Narudžbe' },
-    { putanja: '/o-meni/', naziv: 'O meni' },
-    { putanja: '/kontakt/', naziv: 'Kontakt' },
-  ],
-  en: [
-    { putanja: '/en/available/', naziv: 'Available' },
-    { putanja: '/en/works/', naziv: 'Works' },
-    { putanja: '/en/commissions/', naziv: 'Commissions' },
-    { putanja: '/en/about/', naziv: 'About' },
-    { putanja: '/en/contact/', naziv: 'Contact' },
-  ],
-};
-
-const stavke = IZBORNIK[jezik];
+const stavke = jezik === 'hr' ? [
+  { putanja: '/dostupni-radovi/', naziv: 'U ateljeu' },
+  { putanja: '/radovi/', naziv: 'Galerija' },
+  { putanja: '/o-meni/', naziv: 'O meni' },
+  { putanja: '/kontakt/', naziv: 'Kontakt' },
+] : [
+  { putanja: '/en/available/', naziv: 'In the studio' },
+  { putanja: '/en/works/', naziv: 'Gallery' },
+  { putanja: '/en/about/', naziv: 'About' },
+  { putanja: '/en/contact/', naziv: 'Contact' },
+];
 const sada = Astro.url.pathname;
 const pocetna = jezik === 'hr' ? '/' : '/en/';
-
-// Prebacivač jezika se pokazuje SAMO kad prijevod stvarno postoji.
-// Link na stranicu koja ne postoji je gori od nepostojanja prebacivača.
 const drugiJezik = jezik === 'hr' ? 'en' : 'hr';
 const drugiURL = prijevodi?.[drugiJezik];
+const label = jezik === 'hr' ? 'Glavni izbornik' : 'Main menu';
 ---
-
-<header
-  class="zaglavlje"
-  style={vrijeme ? `--liturgijska: var(${vrijeme.boja})` : undefined}
->
+<header class="zaglavlje" style={vrijeme ? `--liturgijska: var(${vrijeme.boja})` : undefined}>
   <div class="omot zaglavlje__red">
-    {/* Monogram NT — isti kojim se potpisuje na platnu. Puno ime se
-        namjerno ne prikazuje u zaglavlju: marka je kraća i pamtljivija,
-        a ime ostaje tamo gdje pripada — uz autorstvo radova. */}
-    <a class="marka" href={pocetna} aria-label={`${site.marka.rijec} — početna`}>
+    <a class="marka" href={pocetna} aria-label={`${site.marka.rijec} — ${jezik === 'hr' ? 'početna' : 'home'}`}>
       <span class="marka__monogram" aria-hidden="true">{site.marka.monogram}</span>
       <span class="marka__rijec">{site.marka.rijec}</span>
     </a>
-
-    <nav aria-label={jezik === 'hr' ? 'Glavni izbornik' : 'Main menu'}>
+    <nav class="desktop-nav" aria-label={label}>
       <ul class="izbornik">
-        {stavke.map((s) => (
-          <li>
-            <a
-              href={s.putanja}
-              aria-current={sada === s.putanja ? 'page' : undefined}
-            >{s.naziv}</a>
-          </li>
-        ))}
+        {stavke.map(s => <li><a href={s.putanja} aria-current={sada.startsWith(s.putanja) ? 'page' : undefined}>{s.naziv}</a></li>)}
       </ul>
     </nav>
-
-    {drugiURL && (
-      <a class="jezik-prebaci" href={drugiURL} lang={drugiJezik} hreflang={drugiJezik}>
-        {jezici.nazivi[drugiJezik]}
-      </a>
-    )}
-
+    {drugiURL && <a class="jezik-prebaci desktop-jezik" href={drugiURL} lang={drugiJezik} hreflang={drugiJezik}>{jezici.nazivi[drugiJezik]}</a>}
+    <details class="mobilni-izbornik">
+      <summary aria-label={jezik === 'hr' ? 'Izbornik' : 'Menu'}><span aria-hidden="true">☰</span></summary>
+      <nav aria-label={label}>
+        <ul class="izbornik">
+          {stavke.map(s => <li><a href={s.putanja} aria-current={sada.startsWith(s.putanja) ? 'page' : undefined}>{s.naziv}</a></li>)}
+        </ul>
+        {drugiURL && <a class="jezik-prebaci" href={drugiURL} lang={drugiJezik} hreflang={drugiJezik}>{jezici.nazivi[drugiJezik]}</a>}
+      </nav>
+    </details>
     {nazivVremena && <span class="vrijeme">{nazivVremena}</span>}
   </div>
 </header>
-
 <style>
-  /* Liturgijska crta ide na dno zaglavlja. Bez boje (kad su liturgijske
-     boje isključene) pada natrag na običnu tanku liniju. */
   .zaglavlje { border-bottom: 2px solid var(--liturgijska, var(--color-border-hairline)); }
-
-  /* --- marka --------------------------------------------------- */
-  .marka {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    text-decoration: none;
-    color: var(--color-text);
-    margin-right: auto;
-  }
-  .marka__monogram {
-    font-family: var(--font-display);
-    font-size: 1.65rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    line-height: 1;
-    color: var(--color-text);
-    border: 1.5px solid var(--color-gold-rule);
-    padding: 0.34em 0.5em 0.28em;
-    border-radius: 1px;
-    transition: background var(--prijelaz), color var(--prijelaz);
-  }
-  .marka:hover .marka__monogram {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-gold-on-ink);
-  }
-  .marka__rijec {
-    font-family: var(--font-text);
-    font-size: var(--step-0);
-    letter-spacing: 0.02em;
-    color: var(--color-text-2);
-  }
-  @media (max-width: 30rem) {
-    .marka__rijec { display: none; }
-  }
-
-  .vrijeme {
-    flex-basis: 100%;
-    font-size: var(--step--1);
-    color: var(--color-muted);
-    font-variant-caps: small-caps;
-    letter-spacing: 0.06em;
-  }
-  @media (min-width: 48rem) {
-    .vrijeme { flex-basis: auto; order: -1; width: 100%; }
-  }
-
-  .jezik-prebaci {
-    font-size: var(--step--1);
-    color: var(--color-muted);
-    text-decoration: none;
-    border: 1px solid var(--color-border);
-    padding: 0.25rem 0.6rem;
-    border-radius: var(--radius);
-  }
+  .marka { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--color-text); margin-right: auto; }
+  .marka__monogram { font-family: var(--font-display); font-size: 1.65rem; font-weight: 500; letter-spacing: .06em; line-height: 1; border: 1.5px solid var(--color-gold-rule); padding: .34em .5em .28em; }
+  .marka__rijec { font-size: var(--step-0); color: var(--color-text-2); }
+  .vrijeme { flex-basis: 100%; font-size: var(--step--1); color: var(--color-muted); font-variant-caps: small-caps; letter-spacing: .06em; }
+  .jezik-prebaci { display: inline-block; font-size: var(--step--1); color: var(--color-muted); text-decoration: none; border: 1px solid var(--color-border); padding: .25rem .6rem; border-radius: var(--radius); }
   .jezik-prebaci:hover { color: var(--color-gold); border-color: var(--color-gold-rule); }
+  .mobilni-izbornik { display: none; }
+  @media (max-width: 48rem) {
+    .desktop-nav, .desktop-jezik { display: none; }
+    .zaglavlje__red { position: relative; gap: .65rem; }
+    .marka { margin-inline: auto; }
+    .marka__rijec { display: none; }
+    .mobilni-izbornik { display: block; position: absolute; top: 0; left: 0; z-index: 20; }
+    summary { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; list-style: none; font-size: 1.4rem; color: var(--color-text-2); }
+    summary::-webkit-details-marker { display: none; }
+    .mobilni-izbornik[open] summary { background: var(--color-surface-sunk); }
+    .mobilni-izbornik nav { width: min(20rem, calc(100vw - 2.5rem)); padding: 1.25rem; margin-top: .75rem; border: 1px solid var(--color-border); background: var(--color-surface); }
+    .mobilni-izbornik .izbornik { display: grid; gap: .25rem; }
+    .mobilni-izbornik .izbornik a { display: block; padding: .5rem 0; }
+    .mobilni-izbornik .jezik-prebaci { margin-top: 1rem; }
+    .vrijeme { text-align: center; }
+  }
 </style>
