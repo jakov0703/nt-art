@@ -151,7 +151,7 @@ const slicniZaPrikaz = jezik === 'en'
 {ostale.length > 0 && (
   <section class="omot">
     <h2 class="nadnaslov">{T.jos}</h2>
-    <ul class="mreza mreza--gusto detalji">
+    <ul class="mreza mreza--gusto">
       {ostale.map((s) => (
         <li>
           <span class="plocica">
@@ -178,7 +178,7 @@ const slicniZaPrikaz = jezik === 'en'
     <hr class="crta-zlatna" />
     <h2>{prodano ? T.slicniProdano : T.slicni}</h2>
     <ul class="mreza mreza--gusto">
-      {slicniZaPrikaz.map((r) => <KarticaRada rad={r} jezik={jezik} prikaziCijenu />)}
+      {slicniZaPrikaz.map((r) => <KarticaRada rad={r} jezik={jezik} />)}
     </ul>
   </section>
 )}
@@ -190,12 +190,6 @@ const slicniZaPrikaz = jezik === 'en'
     .rad__slika { position: sticky; top: 2rem; }
   }
   .rad__slika :global(img), .rad__slika :global(picture) { width: 100%; height: auto; display: block; }
-  /* Slika na tinti: isti dojam kao kad rad visi na tamnom zidu galerije.
-     Na bež podlozi se pergament i platno stapaju i rad gubi rub. */
-  .rad__slika {
-    background: var(--color-ink);
-    padding: clamp(1rem, 3vw, 2rem);
-  }
   .rad__spec { color: var(--color-muted); margin-top: -0.4rem; }
   .rad__stanje { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1.25rem 0; }
   .rad__cijena { font-size: var(--step-2); margin: 0; }
@@ -208,5 +202,4 @@ const slicniZaPrikaz = jezik === 'en'
     background: var(--color-surface-sunk);
   }
   .ikonografija p { margin: 0; }
-  .detalji .plocica { aspect-ratio: 1 / 1; }
 </style>

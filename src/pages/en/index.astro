@@ -55,7 +55,7 @@ const dostupni = svi.filter(jeDostupan);
     <section class="omot traka">
       <h2>Currently available</h2>
       <ul class="mreza mreza--gusto">
-        {dostupni.slice(0, 3).map((r) => <KarticaRada rad={r} jezik="en" prikaziCijenu />)}
+        {dostupni.slice(0, 3).map((r) => <KarticaRada rad={r} jezik="en" />)}
       </ul>
       <p class="dalje"><a href="/en/available/">All available works →</a></p>
     </section>

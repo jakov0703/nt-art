@@ -60,7 +60,7 @@ const jsonLd = [
     ) : (
       <>
         <ul class="mreza">
-          {svi.map((r, i) => <KarticaRada rad={r} jezik="en" prioritet={i < 2} prikaziCijenu />)}
+          {svi.map((r, i) => <KarticaRada rad={r} jezik="en" prioritet={i < 2} />)}
         </ul>
         {/* Honest about what English visitors are not seeing. */}
         {svi.length < ukupnoHr && (
