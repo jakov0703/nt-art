@@ -1,29 +1,37 @@
 ---
 id: r-2026-001
 stanje_objave: objavljeno
-naslov_hr: Božuri u vazi
+naslov_hr: Presveto Srce Isusovo
 slug: bozuri-u-vazi
+slike:
+  - datoteka: ./slike/bozuri-u-vazi-2-231fd4c4.jpg
+    uloga: glavna
+    alt_hr: Presveto Srce Isusovo
+    sirina_px: 860
+    visina_px: 1111
 godina: 2024
 tehnika: akril na platnu
-podloga: platno
 dimenzije:
   visina_cm: 50
   sirina_cm: 40
 status: dostupno
-cijena_na_upit: true
+godina_priblizna: false
+podloga: platno
+uokvireno: false
 kategorija: ostalo
 teme:
   - cvijece
 namjena:
   - dom
   - dnevni-boravak
+oznake: []
+valuta: EUR
+cijena_na_upit: true
 istaknuto: true
-slike:
-  - datoteka: ./slike/bozuri-u-vazi.jpg
-    uloga: glavna
-    alt_hr: Božuri u vazi — akril na platnu, 2024.
-datum_objave: 2026-09-27
-datum_izmjene: 2026-09-27
+redoslijed: 0
+datum_objave: '2026-09-27'
+datum_izmjene: '2026-12-18'
+povezani_radovi: []
 ---
 
 Buket blijedoružičastih božura u staklenoj vazi, na tamnoj pozadini koja cvijeće
