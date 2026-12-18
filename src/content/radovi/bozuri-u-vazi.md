@@ -5,10 +5,15 @@ naslov_hr: Presveto Srce Isusovo
 slug: bozuri-u-vazi
 slike:
   - datoteka: ./slike/bozuri-u-vazi-2-231fd4c4.jpg
-    uloga: glavna
+    uloga: detalj
     alt_hr: Presveto Srce Isusovo
     sirina_px: 860
     visina_px: 1111
+  - datoteka: ./slike/presveto-srce-isusovo-2-b79b7fbe.jpg
+    uloga: glavna
+    alt_hr: Moja fotografija
+    sirina_px: 1170
+    visina_px: 1536
 godina: 2024
 tehnika: akril na platnu
 dimenzije:
