@@ -4,11 +4,11 @@ stanje_objave: objavljeno
 naslov_hr: Slika za stranicu
 slug: slika-za-stranicu
 slike:
-  - datoteka: ./slike/rad-2-add195c3.jpg
+  - datoteka: ./slike/slika-za-stranicu-1-a0e8e52d.jpg
     uloga: glavna
-    alt_hr: Slika je stranicu 1
-    sirina_px: 1170
-    visina_px: 1536
+    alt_hr: 'Slika za stranicu — crtež, 2026.'
+    sirina_px: 782
+    visina_px: 1026
 godina: 2026
 tehnika: crtež
 dimenzije:
