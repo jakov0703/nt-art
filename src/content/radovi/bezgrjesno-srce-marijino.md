@@ -1,6 +1,6 @@
 ---
 id: r-2026-008
-stanje_objave: skica
+stanje_objave: objavljeno
 naslov_hr: Bezgrješno Srce Marijino
 slug: bezgrjesno-srce-marijino
 slike:
