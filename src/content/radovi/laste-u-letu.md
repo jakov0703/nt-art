@@ -3,27 +3,35 @@ id: r-2026-002
 stanje_objave: objavljeno
 naslov_hr: Laste u letu
 slug: laste-u-letu
+slike:
+  - datoteka: ./slike/laste-u-letu-2-adbe5c63.jpg
+    uloga: glavna
+    alt_hr: Obitelj
+    sirina_px: 912
+    visina_px: 466
 godina: 2024
 tehnika: kombinirana tehnika
-podloga: platno
 dimenzije:
   visina_cm: 50
   sirina_cm: 100
 status: dostupno
-cijena_na_upit: true
+godina_priblizna: false
+podloga: platno
+uokvireno: false
 kategorija: ostalo
 teme:
   - ptice
 namjena:
   - dom
   - dnevni-boravak
+oznake: []
+valuta: EUR
+cijena_na_upit: true
 istaknuto: true
-slike:
-  - datoteka: ./slike/laste-u-letu.jpg
-    uloga: glavna
-    alt_hr: Laste u letu — kombinirana tehnika na platnu, 2024.
-datum_objave: 2026-09-27
-datum_izmjene: 2026-09-27
+redoslijed: 0
+datum_objave: '2026-09-27'
+datum_izmjene: '2026-12-18'
+povezani_radovi: []
 ---
 
 Šest lastavica u letu preko široke, bakrene pozadine. Format je izdužen, gotovo
